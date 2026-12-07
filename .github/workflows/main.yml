@@ -1,0 +1,65 @@
+İstek
+cat << 'EOF'
+name: Build Aesir Client
+
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Extract ZIP
+        run: unzip AesirClient-SRC.zip
+
+      - name: Build
+        run: |
+          cd aesir_src
+          chmod +x gradlew
+          ./gradlew build --no-daemon
+
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: AesirClient-JAR
+          path: aesir_src/build/libs/*.jar
+EOF
+Yanıt
+name: Build Aesir Client
+
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Extract ZIP
+        run: unzip AesirClient-SRC.zip
+
+      - name: Build
+        run: |
+          cd aesir_src
+          chmod +x gradlew
+          ./gradlew build --no-daemon
+
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: AesirClient-JAR
+          path: aesir_src/build/libs/*.jar
+        
